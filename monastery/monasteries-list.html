@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List of Monasteries in Sikkim - Monastery360</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Paste the ENTIRE CSS from your original file here to maintain consistency */
+    * {
+      box-sizing: border-box; margin: 0; padding: 0;
+    }
+    :root {
+      --bg: #fbfbfd; --dark: #0f1b22; --muted: #6b7280; --accent: #e6b325; --accent-2: #ff6b6b; --card: #ffffff; --primary-dark: #1a2a3a; --text-light: #f4f4f4;
+    }
+    body {
+      font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6;
+    }
+    .container {
+      max-width: 1180px; margin: 0 auto; padding: 0 22px;
+    }
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(15, 27, 34, 0.04);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; height: 72px;
+    }
+    .logo {
+      display: flex; gap: 12px; align-items: center; font-family: 'Merriweather', serif; font-weight: 700; color: var(--dark); text-decoration: none;
+    }
+    .logo .mark {
+      width: 46px; height: 46px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; align-items: center; justify-content: center; color: white; font-size: 18px;
+    }
+    nav ul {
+      display: flex; gap: 20px; align-items: center; margin: 0; padding: 0; list-style: none;
+    }
+    nav a {
+      font-weight: 600; color: var(--dark); text-decoration: none; transition: all 0.3s ease;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .cta {
+      background: linear-gradient(90deg, var(--accent), #f39c12); color: #08121a; padding: 10px 16px; border-radius: 10px; font-weight: 700;
+    }
+    footer {
+        padding: 60px 0 30px; border-top: 1px solid rgba(15, 27, 34, 0.06); background: var(--primary-dark); color: var(--text-light);
+    }
+    .footer-content {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 40px;
+    }
+    .footer-col h4 { font-size: 18px; margin-bottom: 20px; color: var(--accent); }
+    .footer-col p, .footer-col a { color: rgba(255, 255, 255, 0.7); margin-bottom: 10px; display: block; text-decoration: none; }
+    .copyright { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+
+    /* STYLES for the list page */
+    .list-section {
+      padding: 120px 0 80px 0;
+      background: var(--bg);
+    }
+    .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    .section-title h1 {
+        font-family: 'Merriweather', serif;
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+    }
+    .section-title p {
+        max-width: 700px;
+        margin: 0 auto;
+        font-size: 1.1rem;
+        color: var(--muted);
+    }
+    
+    /* NEW TABLE STYLES */
+    .monastery-table-container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(11, 21, 27, 0.07);
+        overflow-x: auto; /* For responsive behavior on small screens */
+    }
+    .monastery-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+    .monastery-table th, .monastery-table td {
+        padding: 15px 20px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+    .monastery-table thead th {
+        background-color: #f9fafb;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+    }
+    .monastery-table tbody tr:hover {
+        background-color: #f9fafb;
+    }
+    .monastery-table tbody td {
+        color: var(--dark);
+    }
+    .monastery-table tbody td:first-child {
+        font-weight: 600;
+        color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <div class="mark">M3</div>
+        <div>
+          <div style="font-size:16px">Monastery360</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Sikkim's Sacred Digital Heritage</div>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="monasteries-list.html">Monasteries</a></li>
+          <li><a href="index.html#impact">Impact</a></li>
+          <li><a href="index.html#contact" class="cta">Demo & Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="list-section">
+    <div class="container">
+      <div class="section-title">
+        <h1>Monasteries of Sikkim</h1>
+        <p>A comprehensive list of the rich spiritual heritage of Sikkim through its historic and serene monasteries, based on available public records.</p>
+      </div>
+
+      <div class="monastery-table-container">
+        <table class="monastery-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>District</th>
+              <th>Established</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Aden Wolung Monastery</td><td>South Sikkim</td><td>1913</td></tr>
+            <tr><td>Amba Mamring Monastery</td><td>East Sikkim</td><td>1929</td></tr>
+            <tr><td>Bakcham Monastery</td><td>East Sikkim</td><td>1966</td></tr>
+            <tr><td>Barphog Monastery</td><td>North Sikkim</td><td>1957</td></tr>
+            <tr><td>Ben Monastery</td><td>South Sikkim</td><td>1902</td></tr>
+            <tr><td>Bon Monastery</td><td>South Sikkim</td><td>1980</td></tr>
+            <tr><td>Bongyong Ani Gonpa</td><td>East Sikkim</td><td>2005</td></tr>
+            <tr><td>Bumtar Namdroling Monastery</td><td>South Sikkim</td><td>1939</td></tr>
+            <tr><td>Burmiok Norbugang Monastery</td><td>South Sikkim</td><td>1992</td></tr>
+            <tr><td>Burtuk Ugen Pemacholing Monastery</td><td>East Sikkim</td><td>2000</td></tr>
+            <tr><td>Chakung Monastery</td><td>West Sikkim</td><td>1847</td></tr>
+            <tr><td>Chawayng Ani Monastery</td><td>North Sikkim</td><td></td></tr>
+            <tr><td>Choten Monastery</td><td>East Sikkim</td><td>1946</td></tr>
+            <tr><td>Dichen Choling Monastery</td><td>East Sikkim</td><td>1987</td></tr>
+            <tr><td>Dodak Tamu Monastery</td><td>West Sikkim</td><td>2005</td></tr>
+            <tr><td>Dolepchen Boudha Sanskrit Monastery</td><td>East Sikkim</td><td>1991</td></tr>
+            <tr><td>Doling Monastery</td><td>South Sikkim</td><td>1718</td></tr>
+            <tr><td>Dubdi Monastery</td><td>West Sikkim</td><td>1647</td></tr>
+            <tr><td>Duchi Gyalton Monastery</td><td>East Sikkim</td><td>2002</td></tr>
+            <tr><td>Enchey Monastery</td><td>East Sikkim</td><td>1840</td></tr>
+            <tr><td>Gagyong Monastery</td><td>South Sikkim</td><td>2005</td></tr>
+            <tr><td>Gor Monastery</td><td>North Sikkim</td><td>2002</td></tr>
+            <tr><td>Hee Gyathang Monastery</td><td>North Sikkim</td><td>1914</td></tr>
+            <tr><td>Hungri Monastery</td><td>West Sikkim</td><td>1922</td></tr>
+            <tr><td>Kabi Monastery</td><td>North Sikkim</td><td>1911</td></tr>
+            <tr><td>Kagon Tshechhogling Monastery</td><td>East Sikkim</td><td>1977</td></tr>
+            <tr><td>Karthok Monastery</td><td>West Sikkim</td><td></td></tr>
+            <tr><td>Kathog Dorjeden Monastery</td><td>East Sikkim</td><td>1840</td></tr>
+            <tr><td>Kewzing Monastery</td><td>South Sikkim</td><td>1974</td></tr>
+            <tr><td>Khachoedpalri Monastery</td><td>West Sikkim</td><td>1760</td></tr>
+            <tr><td>Khatek Pema Choling Monastery</td><td>East Sikkim</td><td>1985</td></tr>
+            <tr><td>Labrang Monastery</td><td>North Sikkim</td><td>1844</td></tr>
+            <tr><td>Lachen Monastery</td><td>North Sikkim</td><td>1858</td></tr>
+            <tr><td>Lachen Thangu Monastery</td><td>North Sikkim</td><td>1947</td></tr>
+            <tr><td>Lachung Monastery</td><td>North Sikkim</td><td>1850</td></tr>
+            <tr><td>Lhuntse Monastery</td><td>West Sikkim</td><td>1850</td></tr>
+            <tr><td>Lingdok Tsangkhar Monastery</td><td>East Sikkim</td><td>1862</td></tr>
+            <tr><td>Lingdum Zurmang Monastery</td><td>East Sikkim</td><td>1999</td></tr>
+            <tr><td>Linge Phagyal Monastery</td><td>South Sikkim</td><td>1862</td></tr>
+            <tr><td>Lingthem Gonpa</td><td>North Sikkim</td><td>1857</td></tr>
+            <tr><td>Linkoed Monastery</td><td>East Sikkim</td><td>1840</td></tr>
+            <tr><td>Malam Monastery</td><td>North Sikkim</td><td>1928</td></tr>
+            <tr><td>Malli Tashi Chodarling Monastery</td><td>South Sikkim</td><td>1915</td></tr>
+            <tr><td>Mangbro Monastery</td><td>South Sikkim</td><td>1790</td></tr>
+            <tr><td>Martam Namdzong</td><td>East Sikkim</td><td>1917</td></tr>
+            <tr><td>Martam Tsangkhar Monastery</td><td>East Sikkim</td><td>1951</td></tr>
+            <tr><td>Melli-Atsing Monastery</td><td>West Sikkim</td><td>1740</td></tr>
+            <tr><td>Nage Monastery</td><td>North Sikkim</td><td>1937</td></tr>
+            <tr><td>Namchi Monastery</td><td>South Sikkim</td><td></td></tr>
+            <tr><td>Namtse Ahaley Monastery</td><td>South Sikkim</td><td>1948</td></tr>
+            <tr><td>Namtse Nga-Dag Monastery</td><td>South Sikkim</td><td>1684</td></tr>
+            <tr><td>Namthang Norbu Tsho-Ling Monastery</td><td>South Sikkim</td><td>1914</td></tr>
+            <tr><td>Namthang Nyima Choling Monastery</td><td>South Sikkim</td><td>1997</td></tr>
+            <tr><td>Nubling Monastery</td><td>West Sikkim</td><td>1875</td></tr>
+            <tr><td>Okhery Monastery</td><td>West Sikkim</td><td>1949</td></tr>
+            <tr><td>Old Rumtek Monastery</td><td>East Sikkim</td><td>1734</td></tr>
+            <tr><td>Pabyuk Monastery</td><td>East Sikkim</td><td>1875</td></tr>
+            <tr><td>Pandam Monastery</td><td>East Sikkim</td><td>1955</td></tr>
+            <tr><td>Parbing Monastery</td><td>South Sikkim</td><td>1935</td></tr>
+            <tr><td>Pathing Matsang Monastery</td><td>East Sikkim</td><td>1860</td></tr>
+            <tr><td>Pemayangtse Monastery</td><td>West Sikkim</td><td>1650-1651</td></tr>
+            <tr><td>Phensang Monastery</td><td>North Sikkim</td><td>1721</td></tr>
+            <tr><td>Phodong Monastery</td><td>North Sikkim</td><td>1734</td></tr>
+            <tr><td>Rabong Kunphenling Tsechu Monastery</td><td>South Sikkim</td><td>1972</td></tr>
+            <tr><td>Rabong Monastery</td><td>South Sikkim</td><td>2006</td></tr>
+            <tr><td>Radong Tensung Monastery</td><td>East Sikkim</td><td>1959</td></tr>
+            <tr><td>Raloong Monastery</td><td>East Sikkim</td><td>1956</td></tr>
+            <tr><td>Ralong Monastery</td><td>South Sikkim</td><td>1730</td></tr>
+            <tr><td>Ralong Palchen Choling Monastery</td><td>South Sikkim</td><td>1995</td></tr>
+            <tr><td>Ray Mindu Katenling Monastery</td><td>East Sikkim</td><td>1873</td></tr>
+            <tr><td>Rhenock Monastery</td><td>East Sikkim</td><td></td></tr>
+            <tr><td>Rinchen Choling Tamu Monastery</td><td>West Sikkim</td><td>1996</td></tr>
+            <tr><td>Rinchenpung Monastery</td><td>West Sikkim</td><td>1730</td></tr>
+            <tr><td>Ringyim Monastery</td><td>North Sikkim</td><td>1852</td></tr>
+            <tr><td>Rinak Monastery</td><td>East Sikkim</td><td>1841</td></tr>
+            <tr><td>Rumtek Dharma Chakra Centre</td><td>East Sikkim</td><td>1962</td></tr>
+            <tr><td>Samdong Mintokgang Monastery</td><td>East Sikkim</td><td>1913</td></tr>
+            <tr><td>Sang Monastery</td><td>East Sikkim</td><td>1912</td></tr>
+            <tr><td>Sanga Choeling Monastery</td><td>West Sikkim</td><td>1649-1650</td></tr>
+            <tr><td>Sangmo Sharchog Bephug Monastery</td><td>South Sikkim</td><td>1921</td></tr>
+            <tr><td>Sang-Ngor Monastery</td><td>East Sikkim</td><td>1961</td></tr>
+            <tr><td>Serdup Choling Monastery</td><td>South Sikkim</td><td>1967</td></tr>
+            <tr><td>Shagyong Monastery</td><td>North Sikkim</td><td>1940</td></tr>
+            <tr><td>Ship Kunzang Choling Monastery</td><td>North Sikkim</td><td>1900</td></tr>
+            <tr><td>Silem Phagyal Monastery</td><td>North Sikkim</td><td>1967</td></tr>
+            <tr><td>Simig Monastery</td><td>East Sikkim</td><td>1843</td></tr>
+            <tr><td>Singchit Ngadag Monastery</td><td>North Sikkim</td><td>1890</td></tr>
+            <tr><td>Singtam Monastery</td><td>East Sikkim</td><td>1992</td></tr>
+            <tr><td>Sontam Tensung Monastery</td><td>North Sikkim</td><td>1884</td></tr>
+            <tr><td>Sorok Tamang Monastery</td><td>South Sikkim</td><td>1962</td></tr>
+            <tr><td>Suiram Risung Monastery</td><td>South Sikkim</td><td>1995</td></tr>
+            <tr><td>Sumon Thubten Gatsalling Monastery</td><td>East Sikkim</td><td>1924</td></tr>
+            <tr><td>Taglung Domsumling Monastery</td><td>East Sikkim</td><td>1987</td></tr>
+            <tr><td>Taktse Ani Gonpa</td><td>East Sikkim</td><td>1980</td></tr>
+            <tr><td>Tareng Gonpa</td><td>North Sikkim</td><td>1929</td></tr>
+            <tr><td>Tekling Dzokchen Monastery</td><td>South Sikkim</td><td>1936</td></tr>
+            <tr><td>Tendong Gumpa</td><td>South Sikkim</td><td></td></tr>
+            <tr><td>Tholung Monastery</td><td>North Sikkim</td><td>1789</td></tr>
+            <tr><td>Thumon Monastery</td><td>East Sikkim</td><td>1921</td></tr>
+            <tr><td>Tingbung Monastery</td><td>North Sikkim</td><td>1843</td></tr>
+            <tr><td>Tingkye Gonjang Monastery</td><td>East Sikkim</td><td>1981</td></tr>
+            <tr><td>Tsangek Monastery</td><td>East Sikkim</td><td>1888</td></tr>
+            <tr><td>Tsawang Choling Monastery</td><td>North Sikkim</td><td>1936</td></tr>
+            <tr><td>Tsulakhang Monastery</td><td>East Sikkim</td><td>1898</td></tr>
+            <tr><td>Tsungthang Monastery</td><td>North Sikkim</td><td>1788</td></tr>
+            <tr><td>Wok Pabong Monastery</td><td>South Sikkim</td><td>1915</td></tr>
+            <tr><td>Yangang Changchub Tamu Monastery</td><td>South Sikkim</td><td>1982</td></tr>
+            <tr><td>Yangang Gonpa</td><td>South Sikkim</td><td>1787</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="copyright"><p>&copy; 2025 Monastery360 • Preserving heritage digitally</p></div>
+    </div>
+  </footer>
+
+</body>
+</html>

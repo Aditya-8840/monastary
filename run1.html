@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monastery360 - Sikkim's Sacred Digital Heritage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #fbfbfd;
+      --dark: #0f1b22;
+      --muted: #6b7280;
+      --accent: #e6b325;
+      --accent-2: #ff6b6b;
+      --card: #ffffff;
+      --glass: rgba(255, 255, 255, 0.7);
+      --primary-dark: #1a2a3a;
+      --primary-light: #2c3e50;
+      --text-light: #f4f4f4;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.35));
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 27, 34, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      color: var(--dark);
+      z-index: 1000;
+    }
+
+    .logo .mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 6px 18px rgba(230, 179, 37, 0.18);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    nav a {
+      font-weight: 600;
+      color: var(--dark);
+      opacity: 0.9;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .cta {
+      background: linear-gradient(90deg, var(--accent), #f39c12);
+      color: #08121a;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(230, 179, 37, 0.12);
+      transition: all 0.3s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(230, 179, 37, 0.2);
+    }
+
+    /* Hero with Video Background */
+    .hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      text-align: center;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translateX(-50%) translateY(-50%);
+      object-fit: cover;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: -1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 0 20px;
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      background: rgba(230, 179, 37, 0.2);
+      color: var(--accent);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      width: max-content;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: 3.8rem;
+      margin: 0 0 20px 0;
+      line-height: 1.1;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero p.lead {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #efb21a);
+      color: var(--dark);
+      box-shadow: 0 8px 28px rgba(230, 179, 37, 0.12);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(230, 179, 37, 0.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      padding: 13px 28px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .hero-controls {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 15px;
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+    }
+
+    .control-group select, .control-group button {
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .control-group button:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+    }
+
+    section.light {
+      background: var(--bg);
+    }
+
+    section.dark {
+      background: var(--primary-dark);
+      color: var(--text-light);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 4px;
+      background: var(--accent);
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-title p {
+      max-width: 700px;
+      margin: 30px auto 0;
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    section.dark .section-title p {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .feature {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(250, 250, 250, 0.9));
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 30px rgba(11, 21, 27, 0.08);
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(11, 21, 27, 0.12);
+    }
+
+    .feature i {
+      font-size: 32px;
+      color: var(--accent-2);
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: rgba(255, 107, 107, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature h4 {
+      margin: 0 0 12px 0;
+      font-size: 18px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(8, 18, 22, 0.08);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(8, 18, 22, 0.12);
+    }
+
+    .card .img {
+      height: 250px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .card .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+      padding: 20px;
+      color: white;
+    }
+
+    .card .body {
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .card-btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .card-btn.primary {
+      background: linear-gradient(90deg, var(--accent), #efb21a);
+      color: var(--dark);
+    }
+
+    .card-btn.outline {
+      border: 1px solid rgba(15, 27, 34, 0.1);
+      background: white;
+    }
+
+    /* Impact Section */
+    .impact {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .impact .box {
+      background: linear-gradient(180deg, #ffffff, #fbfbfb);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(12, 16, 20, 0.06);
+      transition: all 0.3s ease;
+    }
+
+    .impact .box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(12, 16, 20, 0.1);
+    }
+
+    .impact .box h5 {
+      margin: 0 0 15px;
+      font-size: 20px;
+      color: var(--accent-2);
+    }
+
+    .impact .box ul {
+      padding-left: 20px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .impact .box li {
+      margin-bottom: 10px;
+    }
+
+    section.dark .impact .box {
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+    }
+
+    section.dark .impact .box ul {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Footer */
+    footer {
+      padding: 60px 0 30px;
+      border-top: 1px solid rgba(15, 27, 34, 0.06);
+      background: var(--primary-dark);
+      color: var(--text-light);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h4 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: var(--accent);
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .footer-col p, .footer-col a {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 10px;
+      display: block;
+      transition: all 0.3s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+      padding-left: 5px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+    }
+
+    /* Floating Tools */
+    .float-tools {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 1500;
+    }
+
+    .bubble {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      box-shadow: 0 12px 30px rgba(230, 179, 37, 0.25);
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .bubble:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 35px rgba(230, 179, 37, 0.35);
+    }
+
+    .mini {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(8, 18, 22, 0.08);
+      cursor: pointer;
+      font-size: 14px;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .mini:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* Chat Modal */
+    .chat-modal {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: 90px;
+      width: 350px;
+      max-width: 92vw;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(2, 6, 23, 0.2);
+      z-index: 1600;
+      overflow: hidden;
+      animation: modalFadeIn 0.3s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(8, 18, 22, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+    }
+
+    .chat-header strong {
+      font-size: 16px;
+    }
+
+    .close-chat {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .chat-body {
+      height: 300px;
+      overflow-y: auto;
+      padding: 15px;
+      font-size: 14px;
+      background: #f9f9fb;
+    }
+
+    .message {
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-message {
+      align-items: flex-end;
+    }
+
+    .bot-message {
+      align-items: flex-start;
+    }
+
+    .message-content {
+      padding: 12px 15px;
+      border-radius: 18px;
+      max-width: 80%;
+      line-height: 1.4;
+    }
+
+    .user-message .message-content {
+      background: linear-gradient(90deg, var(--accent), #efb21a);
+      color: var(--dark);
+      border-top-right-radius: 5px;
+    }
+
+    .bot-message .message-content {
+      background: white;
+      color: var(--dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border-top-left-radius: 5px;
+    }
+
+    .chat-input-container {
+      padding: 15px;
+      display: flex;
+      gap: 10px;
+      background: white;
+      border-top: 1px solid rgba(8, 18, 22, 0.06);
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(8, 18, 22, 0.1);
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .chat-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(230, 179, 37, 0.2);
+    }
+
+    .send-btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--accent), #efb21a);
+      color: var(--dark);
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .send-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(230, 179, 37, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1100px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 900px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      
+      .impact {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero-content {
+        text-align: center;
+      }
+      
+      .hero-actions, .hero-controls {
+        flex-direction: column;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      
+      nav ul {
+        display: none;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: var(--dark);
+        cursor: pointer;
+        z-index: 1000;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .hero p.lead {
+        font-size: 1.1rem;
+      }
+      
+      .section-title h2 {
+        font-size: 2.2rem;
+      }
+      
+      .card-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header id="header">
+    <div class="container nav-inner">
+      <div class="logo">
+        <div class="mark">M3</div>
+        <div>
+          <div style="font-size:16px">Monastery360</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Sikkim's Sacred Digital Heritage</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#monasteries">Monasteries</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#contact" class="cta">Demo & Contact</a></li>
+        </ul>
+      </nav>
+      
+      <button class="mobile-menu-btn" style="display:none;">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO with Video Background -->
+  <section class="hero">
+    <!-- Replace the src with the path to your downloaded MP4 video -->
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="Untitled video - Made with Clipchamp.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    
+    <div class="hero-content">
+      <div class="eyebrow"><i class="fas fa-map-pin"></i> Digital Heritage • Sikkim</div>
+      <h1>Journey into Sikkim's Sacred Heart — Virtually & In Person</h1>
+      <p class="lead">Monastery360 digitizes Sikkim's monasteries with 360° tours, multilingual audio guides, and AI-powered search — preserving culture and boosting tourism.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#monasteries">Start Virtual Tour</a>
+        <a class="btn btn-outline" href="#features">Learn How</a>
+      </div>
+
+      <div class="hero-controls">
+        <div class="control-group">
+          <strong style="font-size:13px">Language</strong>
+          <select id="langSelect">
+            <option value="en">English</option>
+            <option value="ne">Nepali</option>
+            <option value="hi">Hindi</option>
+            <option value="bo">Tibetan</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <button id="audioToggle" title="Play sample audio"><i class="fas fa-play"></i> Audio Guide</button>
+          <button id="chatOpen" title="Open Chatbot"><i class="fas fa-comments"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="light">
+    <div class="container">
+      <div class="section-title">
+        <h2>Experience the Future of Heritage</h2>
+        <p>Our platform combines cutting-edge technology with cultural preservation to create immersive experiences of Sikkim's sacred monasteries.</p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature">
+          <i class="fas fa-vr-cardboard"></i>
+          <div>
+            <h4>Immersive 360° Tours</h4>
+            <p>High-resolution panoramic views and interactive hotspots for each monastery with detailed explanations.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <i class="fas fa-headphones-alt"></i>
+          <div>
+            <h4>Multilingual Audio Guides</h4>
+            <p>Guided narrations in Nepali, Bhutia, Lepcha, Hindi & English with offline playback options.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <i class="fas fa-robot"></i>
+          <div>
+            <h4>AI-Powered Chatbot</h4>
+            <p>Ask questions about history, rituals and directions — available in multiple languages.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <i class="fas fa-map-marked-alt"></i>
+          <div>
+            <h4>Interactive Map</h4>
+            <p>Geo-tagged monasteries, route planning, and nearby attractions with suggested itineraries.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <i class="fas fa-book-open"></i>
+          <div>
+            <h4>Digital Archives</h4>
+            <p>Scan and preserve manuscripts, murals and oral histories for research and education.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <i class="fas fa-cloud-download-alt"></i>
+          <div>
+            <h4>Offline Friendly</h4>
+            <p>Pre-download tours and audio for visitors in remote locations with poor connectivity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MONASTERIES SHOWCASE -->
+  <section id="monasteries" class="dark">
+    <div class="container">
+      <div class="section-title">
+        <h2>Discover Selected Monasteries</h2>
+        <p>Explore the architectural marvels and spiritual sanctuaries that define Sikkim's cultural landscape.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="img" style="background-image:url('https://images.unsplash.com/photo-1599638155882-3217dcf19c5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80')">
+            <div class="overlay">
+              <h3>Rumtek Dharma Chakra Centre</h3>
+            </div>
+          </div>
+          <div class="body">
+            <p>Hub of the Karma Kagyu lineage, renowned for sacred relics & Tibetan architecture. Established in the 16th century, it's one of the most important monasteries in Sikkim.</p>
+            <div class="card-actions">
+              <a class="card-btn primary" href="#">360° Tour</a>
+              <a class="card-btn outline" href="#">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="img" style="background-image:url('https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80')">
+            <div class="overlay">
+              <h3>Pemayangtse Monastery</h3>
+            </div>
+          </div>
+          <div class="body">
+            <p>Known as the "Perfect Sublime Lotus," showcasing Himalayan views & artistry. Founded in 1705, it belongs to the Nyingma order and features intricate wood carvings.</p>
+            <div class="card-actions">
+              <a class="card-btn primary" href="#">360° Tour</a>
+              <a class="card-btn outline" href="#">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="img" style="background-image:url('https://images.unsplash.com/photo-1547981608-6fc0c8ec5c10?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80')">
+            <div class="overlay">
+              <h3>Enchey Monastery</h3>
+            </div>
+          </div>
+          <div class="body">
+            <p>Nestled above Gangtok, famous for mask dances and serene mountain views. Built in 1909, it follows the Nyingma order and hosts the popular Chaam festival annually.</p>
+            <div class="card-actions">
+              <a class="card-btn primary" href="#">360° Tour</a>
+              <a class="card-btn outline" href="#">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impact" class="light">
+    <div class="container">
+      <div class="section-title">
+        <h2>Impact & Benefits</h2>
+        <p>Our digital preservation initiative creates value across multiple stakeholders in tourism, research, and local communities.</p>
+      </div>
+      
+      <div class="impact">
+        <div class="box">
+          <h5>For Tourists</h5>
+          <ul>
+            <li>Explore monasteries digitally before visits</li>
+            <li>Streamlined booking & travel planning</li>
+            <li>Enhanced on-site experiences via audio & hotspots</li>
+            <li>Accessible information in multiple languages</li>
+            <li>Virtual access for those unable to travel</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h5>For Researchers</h5>
+          <ul>
+            <li>Access to manuscripts & historical data</li>
+            <li>Documentation of cultural practices</li>
+            <li>Preservation of knowledge for future study</li>
+            <li>Digital tools for analysis and comparison</li>
+            <li>Collaboration platform for academic studies</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h5>For Local Communities</h5>
+          <ul>
+            <li>Jobs in digital tourism & archiving</li>
+            <li>Training in tech & preservation skills</li>
+            <li>New economic opportunities through tourism</li>
+            <li>Cultural pride and heritage conservation</li>
+            <li>Intergenerational knowledge transfer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="dark">
+    <div class="container">
+      <div class="section-title">
+        <h2>Get In Touch</h2>
+        <p>Interested in collaborating or want to experience a demo of our platform? Reach out to us.</p>
+      </div>
+      
+      <div style="display:flex;gap:30px;align-items:stretch;flex-wrap:wrap">
+        <div style="flex:1;min-width:300px;background:rgba(255,255,255,0.05);padding:30px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.15)">
+          <h3 style="margin-top:0;color:var(--accent)">Request a Demo</h3>
+          <p style="color:rgba(255,255,255,0.7)">Want to test the tour on your device or discuss collaboration? Drop your contact and we'll reach out.</p>
+          <form id="contactForm" style="display:flex;flex-direction:column;gap:15px;margin-top:20px">
+            <input type="text" id="name" placeholder="Your name" required style="padding:15px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:white">
+            <input type="email" id="email" placeholder="Email" required style="padding:15px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:white">
+            <textarea id="msg" rows="4" placeholder="Message / request" required style="padding:15px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:white"></textarea>
+            <button type="submit" class="btn btn-primary" style="align-self:flex-start">Request Demo</button>
+          </form>
+        </div>
+
+        <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:20px">
+          <div style="background:rgba(255,255,255,0.05;padding:25px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.1)">
+            <h4 style="margin-top:0;color:var(--accent)">Project Details</h4>
+            <p style="margin:10px 0;color:rgba(255,255,255,0.7)"><strong>Monastery360</strong> — Digitize and showcase Sikkim's monasteries with tours, audio & AI.</p>
+            <p style="margin:10px 0;color:rgba(255,255,255,0.7)"><strong>Team:</strong> Cultural Heritage Preservation Group</p>
+            <p style="margin:10px 0;color:rgba(255,255,255,0.7)"><strong>Languages:</strong> English, Nepali, Hindi, Tibetan, Lepcha</p>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.05);padding:25px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.1)">
+            <h4 style="margin-top:0;color:var(--accent)">Quick Links</h4>
+            <a href="#features" style="display:block;margin-top:12px;color:rgba(255,255,255,0.7);transition:all 0.3s ease">Features</a>
+            <a href="#monasteries" style="display:block;margin-top:8px;color:rgba(255,255,255,0.7);transition:all 0.3s ease">Monasteries</a>
+            <a href="#impact" style="display:block;margin-top:8px;color:rgba(255,255,255,0.7);transition:all 0.3s ease">Impact</a>
+            <a href="#contact" style="display:block;margin-top:8px;color:rgba(255,255,255,0.7);transition:all 0.3s ease">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h4>About Us</h4>
+          <p>Monastery360 is dedicated to preserving and promoting Sikkim's sacred monastic heritage through digital innovation and cultural documentation.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Monasteries</h4>
+          <a href="#">Rumtek Monastery</a>
+          <a href="#">Pemayangtse Monastery</a>
+          <a href="#">Enchey Monastery</a>
+          <a href="#">Tashiding Monastery</a>
+          <a href="#">Phodong Monastery</a>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="#">Cultural Heritage</a>
+          <a href="#">Research Papers</a>
+          <a href="#">Photo Gallery</a>
+          <a href="#">Historical Timeline</a>
+          <a href="#">Educational Materials</a>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Gangtok, Sikkim, India</p>
+          <p><i class="fas fa-phone"></i> +91 9876543210</p>
+          <p><i class="fas fa-envelope"></i> info@monastery360.com</p>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2025 Monastery360 • Built for SIH • Preserving heritage digitally</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Tools: Chatbot, Audio Preview -->
+  <div class="float-tools">
+    <button class="bubble" id="openChat" title="Open Chatbot"><i class="fas fa-robot" style="font-size:20px"></i></button>
+    <button class="mini" id="playAudio" title="Play Audio Guide Sample"><i class="fas fa-play"></i></button>
+  </div>
+
+  <!-- Chat modal -->
+  <div id="chatModal" class="chat-modal">
+    <div class="chat-header">
+      <strong>Monastery Guide</strong>
+      <button class="close-chat" id="closeChat">&times;</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="message bot-message">
+        <div class="message-content">
+          Hello! I'm your virtual guide to Sikkim's monasteries. Ask me about history, architecture, festivals, or travel information.
+        </div>
+      </div>
+      <div class="message user-message">
+        <div class="message-content">
+          Tell me about Rumtek Monastery
+        </div>
+      </div>
+      <div class="message bot-message">
+        <div class="message-content">
+          Rumtek Dharma Chakra Centre is one of the most significant monasteries in Sikkim. It serves as the seat of the Karma Kagyu lineage and houses sacred relics, including the Golden Stupa containing the remains of the 16th Karmapa.
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-container">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Type your question...">
+      <button class="send-btn" id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <script>
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+    
+    // Chatbot functionality
+    const chatModal = document.getElementById('chatModal');
+    const openChatBtn = document.getElementById('openChat');
+    const closeChatBtn = document.getElementById('closeChat');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const chatBody = document.getElementById('chatBody');
+    
+    openChatBtn.addEventListener('click', () => {
+      chatModal.style.display = 'block';
+    });
+    
+    closeChatBtn.addEventListener('click', () => {
+      chatModal.style.display = 'none';
+    });
+    
+    // Sample responses for the chatbot
+    const responses = {
+      "rumtek": "Rumtek Monastery, also known as the Dharma Chakra Centre, is one of the most important monasteries in Sikkim. It serves as the seat of the Karma Kagyu lineage and houses sacred relics, including the Golden Stupa containing the remains of the 16th Karmapa.",
+      "pemayangtse": "Pemayangtse Monastery, meaning 'Perfect Sublime Lotus', is one of the oldest monasteries in Sikkim. Founded in 1705, it belongs to the Nyingma order and is known for its intricate wood carvings and ancient artifacts.",
+      "enchey": "Enchey Monastery is located near Gangtok and was built in 1909. It follows the Nyingma order of Tibetan Buddhism and is famous for its annual Chaam festival featuring masked dances.",
+      "tashiding": "Tashiding Monastery is considered one of the most sacred monasteries in Sikkim. It's perched on a hilltop between the Rathong and Rangeet rivers and is famous for the Bhumchu Festival.",
+      "phodong": "Phodong Monastery is one of the six most important monasteries in Sikkim. Founded in the 18th century, it belongs to the Kagyud sect and is known for its ancient murals and manuscripts.",
+      "history": "Buddhism was introduced to Sikkim in the 8th century by Guru Rinpoche. The first monastery was established in the 17th century, and today there are over 200 monasteries preserving Sikkim's spiritual heritage.",
+      "festival": "The most important monastery festivals in Sikkim are Losar (Tibetan New Year), Saga Dawa (celebrating Buddha's enlightenment), and various Chaam (masked dance) festivals held at different monasteries throughout the year.",
+      "travel": "The best time to visit Sikkim's monasteries is between March and June or between September and November. Most monasteries are open daily from 9 AM to 5 PM, but some may have restricted access during prayer times.",
+      "default": "I'm sorry, I don't have specific information about that. Please ask about Rumtek, Pemayangtse, Enchey, Tashiding, or Phodong monasteries, or about Sikkim's Buddhist history, festivals, or travel information."
+    };
+    
+    function getResponse(input) {
+      input = input.toLowerCase();
+      if (input.includes('rumtek')) return responses.rumtek;
+      if (input.includes('pemayangtse')) return responses.pemayangtse;
+      if (input.includes('enchey')) return responses.enchey;
+      if (input.includes('tashiding')) return responses.tashiding;
+      if (input.includes('phodong')) return responses.phodong;
+      if (input.includes('history')) return responses.history;
+      if (input.includes('festival')) return responses.festival;
+      if (input.includes('travel')) return responses.travel;
+      return responses.default;
+    }
+    
+    function addMessage(message, isUser) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+      
+      const messageContent = document.createElement('div');
+      messageContent.className = 'message-content';
+      messageContent.textContent = message;
+      
+      messageDiv.appendChild(messageContent);
+      chatBody.appendChild(messageDiv);
+      
+      // Scroll to bottom
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+    
+    function handleSendMessage() {
+      const message = chatInput.value.trim();
+      if (message) {
+        addMessage(message, true);
+        chatInput.value = '';
+        
+        // Simulate typing delay
+        setTimeout(() => {
+          const response = getResponse(message);
+          addMessage(response, false);
+        }, 1000);
+      }
+    }
+    
+    sendBtn.addEventListener('click', handleSendMessage);
+    
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        handleSendMessage();
+      }
+    });
+    
+    // Audio functionality
+    let audioPlaying = false;
+    const sampleAudio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'); // Replace with actual audio
+    
+    document.getElementById('playAudio').addEventListener('click', () => {
+      const audioBtn = document.getElementById('playAudio');
+      if (!audioPlaying) {
+        sampleAudio.play();
+        audioPlaying = true;
+        audioBtn.innerHTML = '<i class="fas fa-pause"></i>';
+      } else {
+        sampleAudio.pause();
+        audioPlaying = false;
+        audioBtn.innerHTML = '<i class="fas fa-play"></i>';
+      }
+    });
+    
+    // Also connect the audio toggle in hero
+    document.getElementById('audioToggle').addEventListener('click', () => {
+      document.getElementById('playAudio').click();
+    });
+    
+    // Contact form handling
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for your interest! We will contact you soon with a demo. (This is a demo - in a real app, this would send your information to our server.)');
+      e.target.reset();
+    });
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
